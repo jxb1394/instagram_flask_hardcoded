@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4 class="mb-3">Blocked Users</h4>
+
+<div class="blocked-list">
+    <!-- Hardcoded Blocked Users -->
+    <div class="card mb-3 p-2 d-flex flex-row align-items-center">
+        <img src="{{ url_for('static', filename='img/id1.png') }}" class="avatar me-3">
+        <div>
+            <strong>@jayrealistt</strong><br>
+            <small>Blocked on Aug 16, 2025</small>
+        </div>
+    </div>
+
+    <div class="card mb-3 p-2 d-flex flex-row align-items-center">
+        <img src="{{ url_for('static', filename='img/avatar3.jpg') }}" class="avatar me-3">
+        <div>
+            <strong>@txb_bands</strong><br>
+            <small>Blocked on Aug 16, 2025</small>
+        </div>
+    </div>
+
+    <div class="card mb-3 p-2 d-flex flex-row align-items-center">
+        <img src="{{ url_for('static', filename='img/avatar4.jpg') }}" class="avatar me-3">
+        <div>
+            <strong>@joensnah</strong><br>
+            <small>Blocked on Aug 16, 2025</small>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Stories -->
+<div class="stories-container mb-4">
+    {% for story in stories %}
+    <div class="story" data-bs-toggle="modal" data-bs-target="#storyModal" data-story="{{ story.story_img }}">
+        <img src="{{ url_for('static', filename=story.avatar) }}" class="story-avatar">
+        <p class="story-username">{{ story.username }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Story Modal -->
+<div class="modal fade" id="storyModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark">
+      <div class="modal-body p-0">
+        <img id="storyImage" src="" class="w-100">
+      </div>
+    </div>
+  </div>
+</div>
+
+  {% if not posts %}
+    <p class="empty">No posts available.</p>
+  {% endif %}
+  <section class="feed">
+    {% for post in posts %}
+      <article class="post" data-post-id="{{ post.id }}">
+        <header class="post-header">
+          <a class="avatar" href="{{ url_for('profile', username=post.author.username) }}">
+            <img src="{{ post.author.avatar }}" alt="">
+          </a>
+          <div class="heading">
+            <a class="username" href="{{ url_for('profile', username=post.author.username) }}">{{ post.author.username }}</a>
+            <span class="time">{{ post.created_at_str }}</span>
+          </div>
+        </header>
+
+        <a href="{{ url_for('post_detail', post_id=post.id) }}">
+          <img class="post-image" src="{{ post.image }}" alt="">
+        </a>
+
+        <div class="post-actions">
+          <button class="like-btn" aria-pressed="false" data-post="{{ post.id }}">♡</button>
+          <a class="comment-link" href="{{ url_for('post_detail', post_id=post.id) }}">💬</a>
+        </div>
+
+        <div class="post-stats">
+          <strong class="likes-count" data-default="{{ post.likes }}">{{ post.likes }}</strong> likes
+        </div>
+
+        {% if post.caption %}
+        <div class="post-caption">
+          <a class="username" href="{{ url_for('profile', username=post.author.username) }}">{{ post.author.username }}</a>
+          {{ post.caption }}
+        </div>
+        {% endif %}
+
+        {% if post.comments_expanded %}
+        <a class="view-comments" href="{{ url_for('post_detail', post_id=post.id) }}">
+          View all {{ post.comments_expanded|length }} comment{{ '' if post.comments_expanded|length==1 else 's' }}
+        </a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

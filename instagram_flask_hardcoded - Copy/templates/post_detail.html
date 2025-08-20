@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="post-detail" data-post-id="{{ post.id }}">
+    <div class="image"><img src="{{ post.image }}" alt=""></div>
+
+    <div class="side">
+      <header class="post-header">
+        <a class="avatar" href="{{ url_for('profile', username=post.author.username) }}">
+          <img src="{{ post.author.avatar }}" alt="">
+        </a>
+        <div class="heading">
+          <a class="username" href="{{ url_for('profile', username=post.author.username) }}">{{ post.author.username }}</a>
+          <span class="time">{{ post.created_at_str }}</span>
+        </div>
+      </header>
+
+      <div class="comments" id="comments">
+        {% if post.caption %}
+          <div class="comment">
+            <a class="username" href="{{ url_for('profile', username=post.author.username) }}">{{ post.author.username }}</a>
+            {{ post.caption }}
+          </div>
+        {% endif %}
+        {% for c in post.comments_expanded %}
+          <div class="comment">
+            <a class="username" href="{{ url_for('profile', username=c.author.username) }}">{{ c.author.username }}</a>
+            {{ c.text }}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="actions">
+        <button class="like-btn" aria-pressed="false" data-post="{{ post.id }}">♡</button>
+        <div class="likes">
+          <strong class="likes-count" data-default="{{ post.likes }}">{{ post.likes }}</strong> likes
+        </div>
+      </div>
+
+      <form class="comment-form" id="commentForm">
+        <input id="commentInput" type="text" placeholder="Add a comment…" maxlength="500" required>
+        <button class="btn" type="submit">Post</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
